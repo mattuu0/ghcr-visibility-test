@@ -12,7 +12,7 @@ import (
 // home は、あいさつと、現在の時刻を返す。
 func home(writer http.ResponseWriter, request *http.Request) {
 	writer.Header().Set("Content-Type", "text/plain; charset=utf-8")
-	fmt.Fprintf(writer, "こんにちは、launchs!\n現在の時刻: %s\n", time.Now().Format(time.RFC3339))
+	fmt.Fprintf(writer, "こんにちは、launchs!\n自動更新のお試しです。\n現在の時刻: %s\n", time.Now().Format(time.RFC3339))
 }
 
 // main は、PORT(指定が無ければ 8080)で待ち受ける。
