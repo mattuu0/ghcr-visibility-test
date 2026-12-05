@@ -18,6 +18,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     steps:
       - name: checkout
         uses: actions/checkout@v4
@@ -46,4 +47,12 @@ jobs:
             sleep 15
           done
           exit 1
+      - name: notify
+        if: always()
+        continue-on-error: true
+        env:
+          LAUNCHS_URL: 'https://www.shconn.org'
+        run: |
+          token="$(curl -fsS --max-time 20 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${LAUNCHS_URL}" | jq -r .value)"
+          curl -fsS --max-time 20 -X POST -H "Authorization: Bearer ${token}" "${LAUNCHS_URL}/api/v1/github/hooks/build"
 # launchs-request: a2d3b879-8999-475f-b733-5865a30e4358
