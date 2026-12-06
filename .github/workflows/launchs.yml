@@ -51,8 +51,8 @@ jobs:
         if: always()
         continue-on-error: true
         env:
-          LAUNCHS_URL: 'https://www.shconn.org'
+          LAUNCHS_URL: 'https://www.launchs.org'
         run: |
           token="$(curl -fsS --max-time 20 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${LAUNCHS_URL}" | jq -r .value)"
           curl -fsS --max-time 20 -X POST -H "Authorization: Bearer ${token}" "${LAUNCHS_URL}/api/v1/github/hooks/build"
-# launchs-request: a2d3b879-8999-475f-b733-5865a30e4358
+# launchs-request: 2c52418b-bfbb-43f5-9985-b5759c5d44fa
